@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RW 374 | Rwanda project Act</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+           /* Place your image path below (example: 'my-background.jpg') */
+           background: url('rwa.npj.jpg') center center/cover no-repeat;
+           /* fallback color if image fails to load */
+           background-color: #8cad4e;
+        }
+        
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+        
+        .card-gradient {
+            background: linear-gradient(145deg, #172c41 0%, #e9ecef 100%);
+        }
+        
+        .timeline-container {
+            position: relative;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25px;
+            height: 100%;
+            width: 4px;
+            background: #0088cc;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 21px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #0088cc;
+            border: 3px solid white;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .floating-btn {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+    </style>
+<script>
+// Button grid and detail view logic
+document.addEventListener('DOMContentLoaded', function () {
+    const buttonGrid = document.getElementById('buttonGrid');
+    const detailViews = document.getElementById('detailViews');
+    const detailViewTemplate = document.getElementById('detailViewTemplate');
+    const backToGridBtn = document.getElementById('backToGrid');
+    const detailImg = document.getElementById('detailImg');
+    const detailText = document.getElementById('detailText');
+    // Example data for each button (replace with your real data/images)
+    const details = [
+        { img: 'wowu.jpg', text: 'Empowering youth with skills and mentorship for a brighter future.', bg: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' },
+        { img: 'parent.jpg', text: 'Guidance and resources for parents to support their children’s growth.', bg: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' },
+        { img: 'community.jpg', text: 'Building strong, resilient communities through collaboration.', bg: 'linear-gradient(135deg, #a21caf 0%, #7c3aed 100%)' },
+        { img: 'strategy.jpg', text: 'Long-term planning for sustainable impact and growth.', bg: 'linear-gradient(135deg, #fde047 0%, #facc15 100%)' },
+        { img: 'implementation.jpg', text: 'Turning ideas into action with clear steps and accountability.', bg: 'linear-gradient(135deg, #f472b6 0%, #ec4899 100%)' },
+        { img: 'issues.jpg', text: 'Major challenges tackled and progress made over three years.', bg: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)' },
+        { img: 'poverty.jpg', text: 'Helping families move out of poverty with sustainable solutions.', bg: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)' },
+        { img: 'transform.jpg', text: 'Stories of youth transformation and empowerment.', bg: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)' },
+        { img: 'parents-dev.jpg', text: 'Workshops and activities designed for parents’ development.', bg: 'linear-gradient(135deg, #a3e635 0%, #65a30d 100%)' },
+        { img: 'relationships.jpg', text: 'Fostering positive relationships and building infrastructure.', bg: 'linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%)' },
+        { img: 'jobs.jpg', text: 'Supporting families to create jobs based on identified needs.', bg: 'linear-gradient(135deg, #e879f9 0%, #a21caf 100%)' },
+        { img: 'problems.jpg', text: 'Approaches and solutions to ongoing community problems.', bg: 'linear-gradient(135deg, #374151 0%, #1f2937 100%)' },
+        { img: 'groups.jpg', text: 'How groups are formed and their impact on the community.', bg: 'linear-gradient(135deg, #fb7185 0%, #be185d 100%)' },
+        { img: 'status.jpg', text: 'Current status and achievements of groups as of 2025.', bg: 'linear-gradient(135deg, #fbbf24 0%, #f59e42 100%)' },
+        { img: 'benefits.jpg', text: 'The many benefits of working together in groups.', bg: 'linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)' },
+        { img: 'hvc.jpg', text: 'HVC program details and its impact on families.', bg: 'linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%)' },
+        { img: 'ikirezi.jpg', text: 'Ikirezi project and its role in community development.', bg: 'linear-gradient(135deg, #34d399 0%, #059669 100%)' },
+        { img: 'fic.jpg', text: 'The Free Indeed Campaign and its outcomes.', bg: 'linear-gradient(135deg, #f87171 0%, #dc2626 100%)' },
+        { img: 'antidrug.jpg', text: 'Youth involvement in anti-drug campaigns and their results.', bg: 'linear-gradient(135deg, #84cc16 0%, #365314 100%)' },
+        { img: 'challenges.jpg', text: 'Difficulties encountered and how they were overcome.', bg: 'linear-gradient(135deg, #6b7280 0%, #374151 100%)' },
+        { img: 'achievements.jpg', text: 'Celebrating the milestones and successes of the project.', bg: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)' },
+        { img: 'strategies.jpg', text: 'Key strategies that guide our work and mission.', bg: 'linear-gradient(135deg, #166534 0%, #22c55e 100%)' },
+        { img: 'activities.jpg', text: 'A gallery of activities and events held by the project.', bg: 'linear-gradient(135deg, #6d28d9 0%, #a21caf 100%)' },
+        { img: 'opportunities.jpg', text: 'Group activities that provide quick opportunities for change.', bg: 'linear-gradient(135deg, #b91c1c 0%, #f59e42 100%)' },
+        { img: 'together.jpg', text: 'The power of collaboration in family and community development.', bg: 'linear-gradient(135deg, #be185d 0%, #f472b6 100%)' },
+        { img: 'youth-activities.jpg', text: 'Youth activities supported by the project, including sports, arts, and leadership training.', bg: 'linear-gradient(135deg, #ff512f 0%, #dd2476 100%)' },
+        { img: 'small-industry.jpg', text: 'Small industries in rural families help boost local economies and provide jobs.', bg: 'linear-gradient(135deg, #1d4350 0%, #a43931 100%)' },
+        { img: 'talents.jpg', text: 'Families discovering and developing talents for income generation and self-reliance.', bg: 'linear-gradient(135deg, #f953c6 0%, #b91d73 100%)' },
+        { img: 'fast-change.jpg', text: 'Some benefits of working together for fast change include shared resources and support.', bg: 'linear-gradient(135deg, #56ab2f 0%, #a8e063 100%)' },
+        { img: 'handicraft.jpg', text: 'Some handicraft activities youth do for the project, such as basket weaving and tailoring.', bg: 'linear-gradient(135deg, #614385 0%, #516395 100%)' },
+        { img: 'family-develop.jpg', text: 'This family managed to develop through project support and community engagement.', bg: 'linear-gradient(135deg, #eecda3 0%, #ef629f 100%)' },
+        { img: 'shelter.jpg', text: 'Activities helping families get shelter, including building and renovation projects.', bg: 'linear-gradient(135deg, #e96443 0%, #904e95 100%)' },
+        { img: 'sewing.jpg', text: 'Youth can sew clean clothes for back support and to learn valuable skills.', bg: 'linear-gradient(135deg, #ffb347 0%, #ffcc33 100%)' },
+        { img: 'community-work.jpg', text: 'Youth participate in community work, volunteering and helping others.', bg: 'linear-gradient(135deg, #43cea2 0%, #185a9d 100%)' },
+        { img: 'harvest.jpg', text: 'Harvests we celebrate and thank God for, showing the fruits of our labor.', bg: 'linear-gradient(135deg, #ff9966 0%, #ff5e62 100%)' },
+        { img: 'dev-activities.jpg', text: 'Development activities include training, workshops, and infrastructure projects.', bg: 'linear-gradient(135deg, #00c3ff 0%, #ffff1c 100%)' },
+        { img: 'church.jpg', text: 'We have good times to thank God in church, building faith and unity.', bg: 'linear-gradient(135deg, #c33764 0%, #1d2671 100%)' },
+        { img: 'fic-campaign.jpg', text: 'FIC (Free Indeed Campaign) empowers youth and families to live free and fulfilled lives.', bg: 'linear-gradient(135deg, #fdc830 0%, #f37335 100%)' },
+        { img: 'thanksgiving.jpg', text: 'Thanksgiving events bring the community together to celebrate achievements.', bg: 'linear-gradient(135deg, #00b4db 0%, #0083b0 100%)' }
+    ];
+
+    // Show the button grid on load
+    buttonGrid.classList.remove('hidden');
+    detailViews.classList.add('hidden');
+
+    function showDetail(index) {
+        // Set content
+        detailImg.src = details[index].img;
+        detailText.innerHTML = details[index].text.replace(/\n/g, '<br>');
+        detailViewTemplate.style.background = details[index].bg;
+        // Show detail view, hide grid
+        buttonGrid.classList.add('hidden');
+        detailViews.classList.remove('hidden');
+        detailViewTemplate.style.display = 'flex';
+        // Show image and paragraph inside the button itself
+        const allButtons = buttonGrid.querySelectorAll('.detail-btn');
+        allButtons.forEach(btn => {
+            btn.classList.remove('active-detail');
+            const parent = btn.parentElement;
+            const detailContent = parent.querySelector('.button-detail-content');
+            if (detailContent) detailContent.remove();
+        });
+        const btn = buttonGrid.querySelector('.btn-detail-' + index + ' .detail-btn');
+        if (btn) {
+            btn.classList.add('active-detail');
+            const parent = btn.parentElement;
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'button-detail-content mt-2 p-2 bg-gray-100 rounded shadow flex flex-col items-center';
+            contentDiv.innerHTML = `<img src="" alt="" class="w-32 h-32 object-cover rounded mb-2" /><p class="text-gray-700 text-center">${details[index].text}</p>`;
+            parent.appendChild(contentDiv);
+        }
+    }
+
+    function showGrid() {
+        // Hide detail view and reset its content
+        detailViews.classList.add('hidden');
+        detailViewTemplate.style.display = 'none';
+        buttonGrid.classList.remove('hidden');
+        // Reset background and content for next time
+        detailViewTemplate.style.background = '';
+        detailImg.src = '';
+        detailText.innerHTML = '';
+    }
+
+    // Attach event listeners to all grid buttons
+    function attachButtonListeners() {
+        const buttons = buttonGrid.querySelectorAll('.detail-btn');
+        buttons.forEach(function (btn) {
+            btn.onclick = function () {
+                const idx = parseInt(btn.getAttribute('data-detail'), 10);
+                showDetail(idx);
+            };
+        });
+    }
+
+    // Attach listeners on load
+    attachButtonListeners();
+
+    // Back button event
+    if (backToGridBtn) {
+        backToGridBtn.onclick = showGrid;
+    }
+});
+</script>
+    <style>
+        /* Hover effect for cop.png.png image */
+        .cop-hover-effect {
+            transition: transform 0.3s ease;
+        }
+        .cop-hover-effect:hover {
+            transform: scale(1.15);
+        }
+        /* Hover effect for logo image (lon.npj.jpg) */
+        .logo-hover-effect {
+            transition: transform 0.3s ease;
+        }
+        .logo-hover-effect:hover {
+            transform: scale(1.15);
+        }
+        /* Hover effect for hero image (li.npj.jpg) */
+        .hover-scale-effect {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale-effect:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Top Center Contact Button -->
+    <div class="w-full flex flex-col items-center mt-4">
+        <a id="contactBtn" href="#contact" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700 transition mb-4">content</a>
+        <div id="buttonGrid" class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 hidden">
+            <!-- Button grid: all buttons, each with detail-btn and data-detail index -->
+            <!-- Button grid: all buttons, each with detail-btn and data-detail index, now with image and paragraph -->
+            <div class="flex flex-col items-center space-y-2 btn-detail-0"><img src="youth.npj.jpg" alt="" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-blue-500 hover:bg-blue-700 border border-blue-500 transition detail-btn" data-detail="0">Youth Support</button><p class="text-xs text-center">Empowering youth with skills and mentorship for a brighter future and cool for them.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-1"><img src="parent.jpg" alt="Parent Support" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-green-500 hover:bg-green-700 border border-green-500 transition detail-btn" data-detail="1">Parent Support</button><p class="text-xs text-center">Guidance and resources for parents to support their children’s growth.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-2"><img src="community.jpg" alt="Community Development" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-purple-500 hover:bg-purple-700 border border-purple-500 transition detail-btn" data-detail="2">Community Development</button><p class="text-xs text-center">Building strong, resilient communities through collaboration.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-3"><img src="strategy.jpg" alt="Strategic Planning" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-yellow-500 hover:bg-yellow-700 border border-yellow-500 transition detail-btn" data-detail="3">Strategic Planning</button><p class="text-xs text-center">Long-term planning for sustainable impact and growth.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-4"><img src="implementation.jpg" alt="Implementation Plan" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-pink-500 hover:bg-pink-700 border border-pink-500 transition detail-btn" data-detail="4">Implementation Plan</button><p class="text-xs text-center">Turning ideas into action with clear steps and accountability.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-5"><img src="issues.jpg" alt="Key Issues" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-indigo-500 hover:bg-indigo-700 border border-indigo-500 transition detail-btn" data-detail="5">Key Issues Addressed in 3 Years</button><p class="text-xs text-center">Major challenges tackled and progress made over three years.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-6"><img src="poverty.jpg" alt="Poverty Graduation" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-teal-500 hover:bg-teal-700 border border-teal-500 transition detail-btn" data-detail="6">Poverty Graduation</button><p class="text-xs text-center">Helping families move out of poverty with sustainable solutions.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-7"><img src="transform.jpg" alt="Youth Transformation" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-orange-500 hover:bg-orange-700 border border-orange-500 transition detail-btn" data-detail="7">How Youth Are Helped to Transform Their Lives</button><p class="text-xs text-center">Stories of youth transformation and empowerment.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-8"><img src="parents-dev.jpg" alt="Parent Activities" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-lime-500 hover:bg-lime-700 border border-lime-500 transition detail-btn" data-detail="8">Development Activities for Parents</button><p class="text-xs text-center">Workshops and activities designed for parents’ development.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-9"><img src="relationships.jpg" alt="Relationships" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-cyan-500 hover:bg-cyan-700 border border-cyan-500 transition detail-btn" data-detail="9">Good Relationships & Infrastructure</button><p class="text-xs text-center">Fostering positive relationships and building infrastructure.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-10"><img src="jobs.jpg" alt="Development Jobs" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-fuchsia-500 hover:bg-fuchsia-700 border border-fuchsia-500 transition detail-btn" data-detail="10">How We Help Families Create Development Jobs Based on Issues Found in Strategic Plan</button><p class="text-xs text-center">Supporting families to create jobs based on identified needs.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-11"><img src="problems.jpg" alt="Solving Problems" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-700 hover:bg-gray-900 border border-gray-700 transition detail-btn" data-detail="11">How We Solve Existing Problems</button><p class="text-xs text-center">Approaches and solutions to ongoing community problems.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-12"><img src="groups.jpg" alt="Forming Groups" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-rose-500 hover:bg-rose-700 border border-rose-500 transition detail-btn" data-detail="12">Forming Groups</button><p class="text-xs text-center">How groups are formed and their impact on the community.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-13"><img src="status.jpg" alt="Group Status" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-amber-500 hover:bg-amber-700 border border-amber-500 transition detail-btn" data-detail="13">Status of Groups as of 1/2025</button><p class="text-xs text-center">Current status and achievements of groups as of 2025.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-14"><img src="benefits.jpg" alt="Benefits of Groups" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-violet-500 hover:bg-violet-700 border border-violet-500 transition detail-btn" data-detail="14">Benefits of Groups</button><p class="text-xs text-center">The many benefits of working together in groups.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-15"><img src="hvc.jpg" alt="HVC" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-sky-500 hover:bg-sky-700 border border-sky-500 transition detail-btn" data-detail="15">HVC</button><p class="text-xs text-center">HVC program details and its impact on families.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-16"><img src="ikirezi.jpg" alt="Ikirezi" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-emerald-500 hover:bg-emerald-700 border border-emerald-500 transition detail-btn" data-detail="16">Ikirezi</button><p class="text-xs text-center">Ikirezi project and its role in community development.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-17"><img src="fic.jpg" alt="Free Indeed Campaign" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-red-500 hover:bg-red-700 border border-red-500 transition detail-btn" data-detail="17">Free Indeed Campaign (FIC)</button><p class="text-xs text-center">The Free Indeed Campaign and its outcomes.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-18"><img src="antidrug.jpg" alt="Anti-Drug Campaigns" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-lime-700 hover:bg-lime-900 border border-lime-700 transition detail-btn" data-detail="18">Youth Participation in Anti-Drug Campaigns (2022-2024)</button><p class="text-xs text-center">Youth involvement in anti-drug campaigns and their results.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-19"><img src="challenges.jpg" alt="Challenges Faced" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-500 hover:bg-gray-700 border border-gray-500 transition detail-btn" data-detail="19">Challenges Faced in Solving Problems</button><p class="text-xs text-center">Difficulties encountered and how they were overcome.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-20"><img src="achievements.jpg" alt="Achievements" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-blue-900 hover:bg-blue-700 border border-blue-900 transition detail-btn" data-detail="20">Achievements We Celebrate</button><p class="text-xs text-center">Celebrating the milestones and successes of the project.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-21"><img src="strategies.jpg" alt="General Strategies" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-green-900 hover:bg-green-700 border border-green-900 transition detail-btn" data-detail="21">General Strategies</button><p class="text-xs text-center">Key strategies that guide our work and mission.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-22"><img src="activities.jpg" alt="Images of Activities" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-purple-900 hover:bg-purple-700 border border-purple-900 transition detail-btn" data-detail="22">Some Images of Activities Done</button><p class="text-xs text-center">A gallery of activities and events held by the project.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-23"><img src="opportunities.jpg" alt="Opportunities" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-orange-900 hover:bg-orange-700 border border-orange-900 transition detail-btn" data-detail="23">Some Opportunities to Escape Poverty Quickly (Group Activities)</button><p class="text-xs text-center">Group activities that provide quick opportunities for change.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-24"><img src="together.jpg" alt="Working Together" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-pink-900 hover:bg-pink-700 border border-pink-900 transition detail-btn" data-detail="24">Working Together Helps Families Develop</button><p class="text-xs text-center">The power of collaboration in family and community development.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-25"><img src="youth-activities.jpg" alt="Youth Activities Supported by the Project" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="25">Youth Activities Supported by the Project</button><p class="text-xs text-center">Youth activities supported by the project, including sports, arts, and leadership training.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-26"><img src="small-industry.jpg" alt="Small Industries in Rural Families" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="26">Small Industries in Rural Families</button><p class="text-xs text-center">Small industries in rural families help boost local economies and provide jobs.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-27"><img src="talents.jpg" alt="Families Discovering and Developing Talents for Income" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="27">Families Discovering and Developing Talents for Income</button><p class="text-xs text-center">Families discovering and developing talents for income generation and self-reliance.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-28"><img src="fast-change.jpg" alt="Some Benefits of Working Together for Fast Change" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="28">Some Benefits of Working Together for Fast Change</button><p class="text-xs text-center">Some benefits of working together for fast change include shared resources and support.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-29"><img src="handicraft.jpg" alt="Some Handicraft Activities Youth Do for the Project" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="29">Some Handicraft Activities Youth Do for the Project</button><p class="text-xs text-center">Some handicraft activities youth do for the project, such as basket weaving and tailoring.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-30"><img src="family-develop.jpg" alt="This Family Managed to Develop" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="30">This Family Managed to Develop</button><p class="text-xs text-center">This family managed to develop through project support and community engagement.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-31"><img src="shelter.jpg" alt="Activities Helping Families Get Shelter" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="31">Activities Helping Families Get Shelter</button><p class="text-xs text-center">Activities helping families get shelter, including building and renovation projects.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-32"><img src="sewing.jpg" alt="Youth Can Sew Clean Clothes for Back Support" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="32">Youth Can Sew Clean Clothes for Back Support</button><p class="text-xs text-center">Youth can sew clean clothes for back support and to learn valuable skills.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-33"><img src="community-work.jpg" alt="Youth Participate in Community Work" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="33">Youth Participate in Community Work</button><p class="text-xs text-center">Youth participate in community work, volunteering and helping others.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-34"><img src="harvest.jpg" alt="Harvests We Celebrate and Thank God For" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="34">Harvests We Celebrate and Thank God For</button><p class="text-xs text-center">Harvests we celebrate and thank God for, showing the fruits of our labor.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-35"><img src="dev-activities.jpg" alt="Development Activities" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="35">Development Activities</button><p class="text-xs text-center">Development activities include training, workshops, and infrastructure projects.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-36"><img src="church.jpg" alt="We Have Good Times to Thank God in Church" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="36">We Have Good Times to Thank God in Church</button><p class="text-xs text-center">We have good times to thank God in church, building faith and unity.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-37"><img src="fic-campaign.jpg" alt="FIC (Free Indeed Campaign)" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="37">FIC (Free Indeed Campaign)</button><p class="text-xs text-center">FIC (Free Indeed Campaign) empowers youth and families to live free and fulfilled lives.</p></div>
+            <div class="flex flex-col items-center space-y-2 btn-detail-38"><img src="thanksgiving.jpg" alt="Thanksgiving" class="w-16 h-16 rounded-full object-cover mb-1" /><button class="px-4 py-2 rounded-lg font-semibold text-white bg-gray-600 hover:bg-transparent hover:text-gray-800 border border-gray-600 transition detail-btn" data-detail="38">Thanksgiving</button><p class="text-xs text-center">Thanksgiving events bring the community together to celebrate achievements.</p></div>
+        </div>
+        <!-- Detail Views for Each Button -->
+        <div id="detailViews" class="w-full max-w-5xl mx-auto hidden">
+    <div class="relative bg-white rounded-lg shadow-lg p-6 flex flex-col items-center space-y-4" id="detailViewTemplate" style="display:none;">
+        <button id="backToGrid" class="absolute left-4 top-4 text-blue-600 hover:text-blue-800 text-2xl font-bold bg-gray-100 rounded-full p-2 shadow transition" title="Back">←</button>
+        <div class="flex flex-col md:flex-row items-center md:items-start w-full md:space-x-8">
+            <img id="detailImg" src="" alt="Detail image" class="w-32 h-32 rounded-lg object-cover mb-4" />
+            <div id="detailText" class="text-gray-700 text-base"></div>
+        </div>
+    </div>
+</div>
+    <style>
+    /* Hover effect for button grid images */
+    #buttonGrid img {
+        transition: transform 0.3s ease;
+    }
+    #buttonGrid img:hover {
+        transform: scale(1.1);
+    }
+    </style>
+        </div>
+    </div>
+    <!-- Header -->
+   <header class="sticky-header bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="logo-container w-20 h-20 rounded-full" style="position:relative;">
+                    <img src="lon.npj.jpg" alt="" class="w-full h-full object-cover logo-hover-effect" style="background: none; box-shadow: none;" />
+                
+        
+                </div>
+                <h1 class="text-xl font-bold text-blue-600">RW 0374</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#overview" class="text-gray-600 hover:text-blue-600 transition">Overview</a>
+                <a href="#eligibility" class="text-gray-600 hover:text-blue-600 transition">Eligibility</a>
+                <a href="#process" class="text-gray-600 hover:text-blue-600 transition">Process</a>
+                <a href="#benefits" class="text-gray-600 hover:text-blue-600 transition">Benefits</a>
+                <a href="#faqs" class="text-gray-600 hover:text-blue-600 transition">FAQs</a>
+            </nav>
+            <button class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="container mx-auto px-4 py-20 md:py-32">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mx-auto mb-6 flex items-center justify-center">
+                    <img src="li.npj.jpg" alt="Icon representing justice scale hovering above Rwanda's mountainous landscape with sunrise colors" class="w-32 h-32 hover-scale-effect rounded-full" style="box-shadow:none; background:none;" />
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-pulse-slow">Rwanda project Act RW 374</h1>
+                <p class="text-xl mb-8"> A complete vision to help you in life, moving from a bad life to a good one through the teachings of positive values, self-reliance, embracing their gifts, and helping everything to work for underprivileged children and their families in a transparent manner in Rwanda</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#process" class="px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition">Learn More</a>
+                    <a href="#eligibility" class="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:bg-opacity-10 transition">Check Eligibility</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-blue-600">About RW 374</h2>
+                <div class="w-20 h-1 bg-blue-400 mx-auto mb-6"></div>
+                <p class="text-gray-600 leading-relaxed">they are given compassion everywhere they deserve it, so that they can be assisted in their daily lives and be taught skills that will help them succeed in the future.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-gradient rounded-lg shadow-lg p-6 hover:shadow-xl transition">
+                    <div class="w-32 h-32 mb-8 rounded-full bg-blue-200 flex items-center justify-center">
+                        <img src="qu.npj.jpg" alt="" class="w-32 h-32 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;" />
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Teaching the word of God</h3>
+                    <p class="text-gray-600">RW 374 Every child is taught the word of God and is also instructed that good behavior is based on God, so that they may be able to lead a life that endures.</p>
+                </div>
+                
+                <div class="card-gradient rounded-lg shadow-lg p-6 hover:shadow-xl transition">
+                    <div class="w-32 h-32 mb-8 rounded-full bg-blue-200 flex items-center justify-center">
+                        <img src="lifr.gpj.jpg" alt="" class="w-32 h-32 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;" />
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Self-employment</h3>
+                    <p class="text-gray-600">They are taught to start their own businesses so that in their everyday life they have the resources that will sustain them even when they grow older and retire.</p>
+                </div>
+                
+                <div class="card-gradient rounded-lg shadow-lg p-6 hover:shadow-xl transition">
+                    <div class="w-32 h-32 mb-8 rounded-full bg-blue-200 flex items-center justify-center">
+                        <img src="lq.gpj.jpg" alt="" class="w-32 h-32 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;" />
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">paying school fees</h3>
+                    <p class="text-gray-600">In everyday life, children and a few adults receive support from RW 374 to help pay school fees and other necessary items for school so that the child can learn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section id="eligibility" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-600">Who is Eligible?</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 flex items-center">
+                        <img src="c:\Users\umuku\Desktop\divi`s staff.html\cop.png.png" alt="" class="rounded-lg shadow-md w-full h-full object-cover cop-hover-effect" />
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-semibold mb-4">The basis of those  should be assisted </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 text-green-500 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="ml-2 text-gray-600">Following the list provided by the government has helped them themselves.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 text-green-500 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="ml-2 text-gray-600">To check if he does not live far from the project by kilometers</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 text-green-500 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="ml-2 text-gray-600">To check if he/she is Rwandan </p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 text-green-500 mt-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="ml-2 text-gray-600">To see if he/she does not exceed the age of assistance</p>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-8 bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <h4 class="font-semibold text-blue-700 mb-2">Note:</h4>
+                            <p class="text-sm text-gray-600">Note: There are extraordinary measures for those  attempt to deceive in order to obtain assistance they do not deserve.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-600">Project Process</h2>
+            
+            <div class="timeline-container max-w-3xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item relative pl-16 mb-12">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">1</div>
+                            <h3 class="ml-3 text-xl font-semibold">In Taking Care of Health</h3>
+                        </div>
+                        <p class="text-gray-600">They ensure the health of every child by providing them with health insurance, allowing for regular medical check-ups at least twice a year for children under five years old, while those older than that are checked once a year.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item relative pl-16 mb-12">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">2</div>
+                            <h3 class="ml-3 text-xl font-semibold">To pay For School Fees</h3>
+                        </div>
+                        <p class="text-gray-600">Paying school fees for children and providing them with necessary materials is essential for their education.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item relative pl-16 mb-12">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">3</div>
+                            <h3 class="ml-3 text-xl font-semibold">Teaching is the key, God is the source of understanding.</h3>
+                        </div>
+                        <p class="text-gray-600">To Teach children to trust God and also be given religious books like the Bible.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item relative pl-16 mb-12">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">4</div>
+                            <h3 class="ml-3 text-xl font-semibold">Relationship with others</h3>
+                        </div>
+                        <p class="text-gray-600">There is a need to teach children to live peacefully with others through fellowship and to work peacefully with everyone, respecting one another..</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item relative pl-16">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center mb-2">
+                         <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">5</div> 
+                         <h3 class="ml-3 text-xl font-semibold">Some Opportunities to Escape Poverty Quickly</h3> 
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 max-w-4xl mx-auto">
+                <div class="bg-blue-50 rounded-lg p-8">
+                     <h3 class="text-xl font-semibold mb-4 text-blue-600">Processing Time</h3>
+                     <table>
+                         <caption>SCHOOL BUDGET AND EXPENSES</caption>
+            <thead>
+                <tr>
+                    <th>Items</th>
+                    <th>Quantity</th>
+                    <th>1 Item Price</th>
+                    <th>Total Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- SCHOOL FEES -->
+                <tr class="category-row">
+                    <td colspan="4">SCHOOL FEES</td>
+                </tr>
+                <tr>
+                    <td>Nursery school fees</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Primary school fees</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Secondary 9YBE & 12YBE (non-boarding)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Secondary REB</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Secondary TVET (boarding schools)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>TVET (Short course)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>University school fees</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>School fees (abana bihariye)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Audio Drama IKIREZI</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- SCHOOL SUPPLIES -->
+                <tr class="category-row">
+                    <td colspan="4">SCHOOL SUPPLIES</td>
+                </tr>
+                <tr class="subcategory-row">
+                    <td>NOTE BOOKS FOR NURSERY (14 PERSONS From N1 - N3)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Couleur Penciel</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Papier glass</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Croyons Dolphine (boite)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Taille crayon</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Gamme Dolphine</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Plastiscines</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Penture à eau</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Farde a Triangle</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Colle</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Paper Blade Nkundamahoro</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Drawing Books Nkunda Amahoro (48 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (48 pages - Grid)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (48 pages - Lined)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Uniform</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Imyenda ya Sport</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Umupira w'imbeho (ubudodo)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- NOTE BOOKS FOR PRIMARY 17 PERSONS From P1-P3 -->
+                <tr class="category-row">
+                    <td colspan="4">NOTE BOOKS FOR PRIMARY (17 PERSONS From P1-P3)</td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (96 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (96 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (200 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Calligraphy Nkunda Amahoro (96 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Drawing Books Nkunda Amahoro</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Deli U200.MATE Pencil</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Simba Eraser</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rasser Simba</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Pens (Bic Orginal)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rulers Crown (30 Cm)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- NOTE BOOKS FOR PRIMARY 66 PERSONS From P4-P6 -->
+                <tr class="category-row">
+                    <td colspan="4">NOTE BOOKS FOR PRIMARY (66 PERSONS From P4-P6)</td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (96 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (200 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Mathematical sets Convention</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Pens (Bic Orginal)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rulers Crown (30 Cm)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Registre Fils No 2 (P6)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- NOTE BOOKS FOR SECONDARY 75 PERSONS FROM (S1-S3) -->
+                <tr class="category-row">
+                    <td colspan="4">NOTE BOOKS FOR SECONDARY (75 PERSONS FROM S1-S3)</td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (96 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (200 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Papers Nkunda Amahoro (S1 and S3)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Registre Fils No 2</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Calculator Scientific KENKO 30 (S3)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rulers Crown (30 Cm)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Periodic tables Colored</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Mathematical sets Convention</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Pens (Bic Orginal)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- NOTE BOOKS FOR SECONDARY 78 PERSONS FROM (S4-S6) -->
+                <tr class="category-row">
+                    <td colspan="4">NOTE BOOKS FOR SECONDARY (78 PERSONS FROM S4-S6)</td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (96 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (200 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Registre Fils No 2</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Papers Nkunda Amahoro (S4 and S6)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Calculator Scientific KENKO 62 (S4 and S6)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rulers Crown (30 Cm)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Pens (Bic Orginal)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- NOTE BOOKS FOR TVET 39 -->
+                <tr class="category-row">
+                    <td colspan="4">NOTE BOOKS FOR TVET (39)</td>
+                </tr>
+                <tr>
+                    <td>Registre Fils No 2</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Notebooks Nkunda Amahoro (200 pages)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rulers Crown (30 Cm)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Mathematical sets Convention</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Pens (Bic Orginal)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>Small Total</td>
+                    <td></td>
+                    <td></td>
+                    <td>0</td>
+                </tr>
+
+                <!-- UNIVESTER 24 -->
+                <tr class="category-row">
+                    <td colspan="4">UNIVESTER (24)</td>
+                </tr>
+                <tr>
+                    <td>Papers Nkunda Amahoro</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Rulers Crown (30 Cm)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Pens (Bic Orginal)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                     </table>
+                
+                     <div>
+                        <button class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Check Claim Status</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-600">project RW374 benefit in rwanda
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-48">
+                        <img src="c:\Users\umuku\Desktop\New folder\Capture001.png" alt="" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-blue-800 bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">
+                                To pay For School Fees</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4"> </p>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>pay school fees fol student</li>
+                            <li>buying school supplies</li>
+                            <li>teaching social skills</li>
+                            <li>vocational tion</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-48">
+                        <img src="c:\Users\umuku\Desktop\New folder\FB_IMG_17456712895538916.jpg" alt="" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-green-700 bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Teaching is the key, God is the source of understanding</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">: </p>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>made super understanding</li>
+                            <li>made them Closed to God</li>
+                            <li>made them to be partnerships</li>
+                            <li>teach greatness of GOD</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-48">
+                        <img src="" alt="" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-purple-700 bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Education & Training</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Educational benefits under RW 373:</p>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>University scholarships for those  have won</li>
+                            <li>Vocational training programs</li>
+                            <li>Entrepreneurship development</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-48">
+                        <img src="c:\Users\umuku\Desktop\New folder\FB_IMG_17456010935471990.jpg" alt="" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-red-600 bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Healthcare Support</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Medical compensation provisions:</p>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>Specialized counseling on life</li>
+                            <li>Comprehensive health insurance</li>
+                            <li>making a health assessment</li>
+                            <li>Priority access to certain treatments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 max-w-3xl mx-auto text-center">
+                <p class="text-gray-600">RW374 is a project that takes the responsibility of helping everyone  needs help and helps them to help themselves with everything that is needed in their lives to have a better future.
+</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faqs" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-600">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-semibold text-lg text-blue-800 focus:outline-none">
+                        <span>what happens when person live in it dies</span>
+                        <svg class="w-5 h-5 text-blue-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer mt-3 text-gray-600 hidden">Non-Rwandans can receive assistance from projects in Rwanda depending on the program’s focus and partnerships. Key ways they may be helped include:
+
+Humanitarian & Refugee Support – Rwanda hosts refugees (e.g., from DRC, Burundi) through UNHCR and NGOs, providing healthcare, education, and livelihoods.
+
+Regional & Cross-Border Programs – Some initiatives (e.g., East African Community projects) extend support to non-Rwandans in trade, health, or security.
+
+International Collaborations – Research, tech hubs, and exchange programs may accept foreign participants.
+
+Diplomatic/NGO Channels – Embassies and global NGOs can link non-Rwandans to local aid.
+
+Special Cases – Private charities may assist vulnerable foreigners (e.g., trafficking survivors).
+
+How to Seek Help?
+
+Contact the project directly.
+
+Reach out to international organizations (UN, Red Cross).
+
+Consult the person’s home embassy in Rwanda.
+
+Limitation: Most Rwandan projects prioritize citizens, but exceptions exist for refugees, regional beneficiaries, or international partners.
+
+
+                 .
+                    </div>
+                </div>
+                
+                <div class="mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-semibold text-lg text-blue-800 focus:outline-none">
+                        <span>how can someone be helped if they are not a Rwandan </span>
+                        <svg class="w-5 h-5 text-blue-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer mt-3 text-gray-600 hidden">: 1. Social Protection & Welfare Programs (e.g., VUP, Girinka, Ubudehe)
+Non-Transferable Benefits: Most government assistance (e.g., cash transfers, livestock) is tied to the individual and does not automatically pass to heirs.
+
+Reassessment: The household may need to reapply if other members qualify.
+
+Girinka (Cow) Program: If a beneficiary dies, the cow may remain with the family if properly cared for; otherwise, it may be reallocated.
+
+2. Housing & Land Rights Projects
+Inheritance Laws Apply: Property rights follow Rwandan succession laws (spouse/children inherit).
+
+Government Housing Programs: If the deceased was part of a subsidized housing scheme (e.g., Agaciro Kanimba), ownership typically transfers to legal heirs.
+
+3. Health Insurance (Community-Based Health Insurance - CBHI/Mutuelles de Santé)
+Coverage Ends at Death: The policy does not transfer, but surviving family members can re-enroll.
+
+Outstanding Medical Bills: Any unpaid healthcare costs may become the family’s responsibility.
+
+4. tion & Child Support Programs
+Scholarships: If a sponsored child dies, the funding usually stops.
+
+Orphan Support Programs: If a caregiver dies, the child may be reassessed for continued assistance.
+
+5. Business & Livelihood Support (Loans, Grants, Training)
+Microfinance Loans: Family members may inherit the debt if they were co-signers.
+
+Grants/Assets: Equipment or livestock may remain with the household if the project allows.
+
+6. Refugee & Humanitarian Programs
+UNHCR/Red Cross Support: If a refugee dies, their dependents (spouse/children) may continue receiving aid.
+
+Burial Assistance: Some NGOs provide funeral support for vulnerable groups.
+
+Key Steps After a Beneficiary’s Death
+Report the Death – Inform the project administrators (NGO, government office).
+
+Check for Survivor Benefits – Some programs extend support to family members.
+
+Legal & Inheritance Process – If assets (land, housing, livestock) are involved, heirs must follow legal procedures.
+
+Conclusion
+Most projects do not automatically transfer benefits unless specified (e.g., housing, land, or family-based programs). Surviving family members may need to reapply for assistance. Each case depends on the project’s rules and Rwandan law.
+
+Would you like details on a specific type of project (e.g., agriculture, healthcare, housing)?
+                        
+                    </div>
+                </div>
+                
+                <div class="mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-semibold text-lg text-blue-800 focus:outline-none">
+                        <span> what is the time for a person to be released</span>
+                        <svg class="w-5 h-5 text-blue-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer mt-3 text-gray-600 hidden">
+                        Yes, immediate family members (spouses, children, parents) may file claims on behalf of deceased victims if they can provide: official death certificates, proof of relationship, and documentation of the original loss. Secondary descendants (grandchildren, siblings) may qualify in specific circumstances with additional documentation requirements.
+                    </div>
+                </div>
+                
+                <div class="mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-semibold text-lg text-blue-800 focus:outline-none">
+                        <span>after the help, there is nothing else that the helper can do?</span>
+                        <svg class="w-5 h-5 text-blue-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer mt-3 text-gray-600 hidden">
+                        Required documentation varies by claim type but may include: pre-loss property records, government/legal documents, witness affidavits, medical reports, death certificates, inheritance documentation, and any existing previous claims. The Commission provides detailed checklists for different claim categories. Where official documents were destroyed, alternative verification methods may be used.
+                    </div>
+                </div>
+                
+                <div class="mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-semibold text-lg text-blue-800 focus:outline-none">
+                        <span>what mistake can be made so that the person in the project will be fired.?</span>
+                        <svg class="w-5 h-5 text-blue-600 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer mt-3 text-gray-600 hidden">
+                        Yes, RW 374 establishes a multi-tier appeals process. Claimants receive detailed explanations for denials and can: 1) Request reconsideration by original assessment committee with new evidence, 2) Appeal to regional appellate boards within 60 days, and 3) Ultimate appeal to the National Compensation Tribunal. Legal aid is available for appeals by qualifying claimants.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 bg-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="md:flex md:space-x-12 space-y-12 md:space-y-0">
+                    <div class="md:w-1/3">
+                        <h3 class="text-2xl font-bold mb-4">RW 374 Compensation Commission</h3>
+                        <p class="mb-4 text-blue-200">Ministry of Justice, Government of Rwanda</p>
+                        <div class="space-y-2 text-blue-200">
+                            <p>KG 7 Ave, Kigali, Rwanda</p>
+                            <p>P.O Box 1659</p>
+                            <p>Phone: +250 788 123 456</p>
+                            <p>Email: commission@rw374.gov.rw</p>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/3">
+                        <h3 class="text-2xl font-bold mb-4">Office Hours</h3>
+                        <div class="space-y-2 text-blue-200">
+                            <p class="flex justify-between"><span>Monday - Friday:</span> <span>8:00 AM - 5:00 PM</span></p>
+                            <p class="flex justify-between"><span>Saturday:</span> <span>7:00 AM - 4:00 PM</span></p>
+                            <p class="flex justify-between"><span>Sunday:</span> <span>Closed</span></p>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mt-6 mb-4">District Offices</h3>
+                        <p class="text-blue-200">RW 374 services are available at all district administration offices across Rwanda.</p>
+                    </div>
+                    
+                    <div class="md:w-1/3">
+                        <h3 class="text-2xl font-bold mb-4">Quick Links</h3>
+                        <div class="grid grid-cols-2 gap-4 text-blue-200">
+                            <a href="#" class="hover:text-white transition">Download Forms</a>
+                            <a href="#" class="hover:text-white transition">Claim Status</a>
+                            <a href="#" class="hover:text-white transition">FAQs</a>
+                            <a href="#" class="hover:text-white transition">Compensation Rates</a>
+                            <a href="#" class="hover:text-white transition">News & Updates</a>
+                            <a href="#" class="hover:text-white transition">Appeal Procedures</a>
+                        </div>
+                        
+                        <div class="mt-8 flex space-x-4">
+                            <a href="#" class="w-30 h-30 rounded-full flex items-center justify-center transition">
+                            <svg viewBox="0 0 64 64" fill="#1877F3" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;"><circle cx="32" cy="32" r="32" fill="#1877F3"/><path d="M44 32.1c0-6.6-5.4-12-12-12s-12 5.4-12 12c0 6 4.4 10.9 10.1 11.8v-8.3h-3v-3.5h3v-2.7c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 1-2 2v2.3h3.4l-.5 3.5h-2.9v8.3C39.6 43 44 38.1 44 32.1z" fill="#fff"/></svg>
+                            </a>
+                            <a href="#" class="w-30 h-30 rounded-full flex items-center justify-center transition">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;"><circle cx="32" cy="32" r="32" fill="#1DA1F2"/><path d="M48 22.5a10.2 10.2 0 0 1-2.9.8 5.1 5.1 0 0 0 2.2-2.8 10.2 10.2 0 0 1-3.2 1.2 5.1 5.1 0 0 0-8.7 4.6A14.5 14.5 0 0 1 20.6 21a5.1 5.1 0 0 0 1.6 6.8 5.1 5.1 0 0 1-2.3-.6v.1a5.1 5.1 0 0 0 4.1 5 5.1 5.1 0 0 1-2.3.1 5.1 5.1 0 0 0 4.8 3.6A10.3 10.3 0 0 1 16 41.1a14.5 14.5 0 0 0 7.9 2.3c9.5 0 14.7-7.9 14.7-14.7v-.7A10.5 10.5 0 0 0 48 22.5z" fill="#fff"/></svg>
+                            </a>
+                            <a href="#" class="w-30 h-30 rounded-full flex items-center justify-center transition">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;"><circle cx="32" cy="32" r="32" fill="#FF0000"/><path d="M44.8 27.2c-.2-1.2-1.2-2.2-2.4-2.4C40.2 24 32 24 32 24s-8.2 0-10.4.8c-1.2.2-2.2 1.2-2.4 2.4C18 29.4 18 32 18 32s0 2.6.8 4.8c.2 1.2 1.2 2.2 2.4 2.4C23.8 40 32 40 32 40s8.2 0 10.4-.8c1.2-.2 2.2-1.2 2.4-2.4.8-2.2.8-4.8.8-4.8s0-2.6-.8-4.8zM28.8 36V28l8 4-8 4z" fill="#fff"/></svg>
+                            </a>
+                            <a href="#" class="w-30 h-30 rounded-full flex items-center justify-center transition">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;"><circle cx="32" cy="32" r="32" fill="#25D366"/><path d="M44.1 39.1c-.6-.3-3.5-1.7-4-1.9-.5-.2-.9-.3-1.3.3-.4.6-1.5 1.9-1.8 2.3-.3.4-.7.5-1.3.2-.6-.3-2.5-.9-4.7-2.8-1.7-1.5-2.8-3.3-3.1-3.9-.3-.6 0-.9.3-1.2.3-.3.6-.7.9-1.1.3-.4.4-.7.6-1.1.2-.4.1-.8 0-1.1-.1-.3-1.3-3.1-1.8-4.3-.5-1.2-1-1-1.3-1-.3 0-.7 0-1.1.5-.4.5-1.5 1.5-1.5 3.6 0 2.1 1.5 4.1 1.7 4.4.2.3 3.1 4.7 7.5 6.3 1 .3 1.8.5 2.4.6 1 .2 1.9.2 2.6.1.8-.1 2.5-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.5-.3-1.1-.6z" fill="#fff"/></svg>
+                            </a>
+                        </div>
+                        <div class="mt-4 flex justify-center">
+                            <!-- Place your image here -->
+                            <img src="gakuba.npj.jpg" alt="Opportunity illustration" class="w-40 h-40 object-cover rounded-lg shadow hover-scale-effect" style="background:none; box-shadow:none;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="">
+        <div class="container mx-auto px-4">
+            <div class="md:flex md:justify-between md:items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-8 h-8 rounded-full bg-white mr-2 overflow-hidden">
+                        <img src="mover.npj.jpg" alt="Footer icon" class="w-20 h-20 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;" />
+                    </div>
+                    <span class="font-bold">RW 374</span>
+                </div>
+                
+                <div class="text-sm text-blue-300">
+                    <p>© 2024 Rwanda project Act RW 374. All rights reserved.</p>
+                    <p class="mt-1">A Ministry of help full, Government of Rwanda</p>
+                </div>
+                
+                <div class="mt-4 md:mt-0 text-sm text-blue-300">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <span class="mx-2">|</span>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <span class="mx-2">|</span>
+                    <a href="#" class="hover:text-white transition">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-8 right-8 z-50 floating-btn">
+        <button class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-xl hover:bg-blue-700 transition focus:outline-none">
+            <img src="mover.npj.jpg" alt="Question mark icon representing help and support for RW 374 claims process" class="w-16 h-16 hover-scale-effect rounded-full object-cover" style="box-shadow:none; background:none;" />
+        </button>
+    </div>
+
+    <script>
+
+
+        // Detail data for all buttons
+        const detailData = [
+            // Each object represents a unique detail view
+            {img: 'youth.jpg',text: "V.2. UKO URUBYIRUKO RUFASHWA MU GUHINDURA UBUZIMA BWABO MU BURYO BWUZUYE<br><br>" + 
+                  "Umushinga twashyizeho gahunda yo guteza imbere urubyiruko tubigisha mu buryo butandukanye " +
+                  "kugirango babashe kugira aho bivana naho bigeza. Ni muri urwo rwego twashyizeho gahunda yo " +
+                  "kwita kurubyiruko mugihe cya vacance aho tubategurira inyigisho zitandukanye tukabifashwamo " +
+                  "n'umuryango w'umusomyi wa Bibiriya mu Rwanda hakaba hategurwa inyigisho zirimo uko bakwirinda " +
+                  "ibiyobyabwenge, kwirinda uburaya n'inda zitateganijwe, ndetse no kwihangira imirimo kugirango " +
+                  "batangire bige gukora. <br><br>" +
+                  "Umushinga kandi twashyizeho gahunda zo kwiga gukora ibintu bitandukanye, aho muri Extrat Curriculum biga gukora amandazi bamara kuyakora bagenzi babo bakayanywesha igikoma kuwa gatandatu byazamuye umubare w’abana bitabira gahunda y’umushinga. Ikindi abana n’urubyiruko bigishijwe gukora ibikapu. Abana biga n’abasoje gahunda bishyira hamwe bakadodera bagenzi babo ibikapu byo gutwaramo ibikoresho by’ishuri. <br><br>" +
+                  "Kubijyanye n’ubuzima, habonekaga imbogamizi ku bana b’abakobwa zo gusiba ishuri ndetse n’umushinga mu gihe bagiye mu mihango twashyizeho gahunda yo kwigisha abana n’urubyiruko gukora Cotex haba muburwo bwa gakondo no muburyo bujyanye n’igihe (modern) aho bikorera cotex yaba afite urushinge, urudodo n’ibitambaro gusa yibereye iwabo mu rugo cyangwa imashini n’indodo n’ibitambaro ku babifite. Ibyo byatumye nta mwana w’umukobwa ugisiba ishuri cyangwa u."} ,           
+                {img: 'parent-activities.jpg', 
+                text: `<h4>V.3. IBIKORWA BY'ITERAMBERE DUFASHAMO ABABYEYI</h4>
+                   <table border="1" cellpadding="4" style="border-collapse:collapse;width:100%;margin-bottom:1em;">
+                   <thead><tr><th>IBIKORWA/IMISHINGA</th><th>UMUBARE</th><th>W’IMIRYANGO</th><th>UBUSOBANURO</th></tr></thead>
+                   <tbody>
+                   <tr><td>Ubucuruzi buciriritse</td><td>82</td><td>68</td><td>Ikora ubucuruzi bwa butike buciriritse, harimo imyaka, imboga n’imbuto, mobile money, ubucuruzi bw’isabune dukora, n’ibindi bintu bitandukanye bibafasha mu buzima bwa buri munsi. Tukagira ababyeyi 14 bacuruza amata mu bucuruzi bwambukiranya imipaka.</td></tr>
+                   <tr><td>Ubworozi bw’amatungo magufi</td><td>16</td><td>7+9</td><td>Hari imiryango 7 ifite imishinga y’ubworozi bw’inkoko zinyama (umwe afite 100, undi 50), n’undi mwana 1 wahawe impano ubu afite inzu i Kigali. Abandi 9 boroye ihene, ingurube binyuze mu mpano. Dufite umuryango twahaye ihene barayigurisha baguramo ingurube ubu bageze ku rwego rushimishije.</td></tr>
+                   <tr><td>Ubukorikori/Imyuga & Kwigishwa kwihangira imirimo</td><td>261</td><td>-</td><td>Mu bukorikori, urubyuko rwiteje imbere badoda ibikapu (School Bag, Travel Bag), harimo n’abakorera muri DRC. Abana bigishijwe gukora amandazi, cotex, no kogosha.</td></tr>
+                   <tr><td>Isuku n’ibidukikije</td><td>109</td><td>63+36+8+7+3</td><td>Abafatanyabikorwa 63 batojwe gukora uturima twigikoni, 36 yunganiwe kubona ubwiherero bufite isuku, 8 yubakiwe amazu, 7 yakorewe ubuvugizi babona amazu, 3 babonye aho kuba mu mudugudu w’icyitegererezo wa Muhira.</td></tr>
+                   <tr><td>Iterambere ry’umuryango</td><td>23</td><td>-</td><td>Umuryango 1 wabashije gukora saving y’impano ubu bageze kuri 1,500,000 bari kwitegura kugura ikibanza. Undi 1 wabashije kugura ikibanza, itsinda ryabonye inkunga mu Murenge VUP kandi babashije kwiyishyurira ejo heza.</td></tr>
+                   </tbody>
+                   </table>
+                   <h4>V.4. IMIBANIRE MYIZA, N’IBIKORWA REMEZO</h4>
+                   <table border="1" cellpadding="4" style="border-collapse:collapse;width:100%;">
+                   <thead><tr><th>IBIKORWA</th><th>UMUBARE</th><th>UBUSOBANURO</th></tr></thead>
+                   <tbody>
+                   <tr><td>Gusezerana ku babanaga badasezeranye</td><td>27</td><td>Iyi miryango y’ababanaga itarasezeranye yamaze gusezerana ni 8. Indi 6 yagaragaraga ko itasezeranye ariko yarasezeranye, ikorerwa ubuvugizi yibona mu irangamimerere. Abandi turacyari mu rugendo tubaganiriza.</td></tr>
+                   <tr><td>Ibikorwa remezo</td><td>4</td><td>Itorero ryashoboye kwishakamo ubushobozi ribasha kubaka ibyumba 8 abana bigiramo, urusengero rujyanye n’igihe, Cloture yo kurinda abana, no kubaka ubwiherero muri CIV.</td></tr>
+                   </tbody>
+                   </table>`
+        },
+        {img: '', text: `II. ITERAMBERE MU GACE UMUSHINGA UKORERAMO
+Iterambere ni iki?
+➢ Ni ubukire n’ubuzima buzira umuze ku banyarwanda bose.
+➢ No mu mushinga RW0374 uterwa inkunga na Compassion International, iterambere ni ukugera ku ntego y’imibereho myiza y’abafatanyabikorwa.
+ITERAMBERE MU BUSHOBOZI N’IMIBEREHO MYIZA BY’ABABYEYI
+❖ Gufasha ababyeyi kubyaza umusaruro ibibagenerwa, bashingiye ku miterere n’ubushobozi by’aho batuye. Bizagerwaho ari uko twishyize hamwe tugahuza imbaraga, ubumenyi n’ubushobozi bwo gukora imirimo ibyara inyungu.
+❖ Mugushyira mu bikorwa iyi gahunda twibanda mu gusura imiryango mu ngo iwabo no gusura amatsinda hagambiriwe kubigisha no kubahugura..`},
+            {img: '', text: `III. ITEGANYAMIGAMBI (STRAGIC PLAN PREPARATION)
+1. Mu gutegura stragic plan, Itorero rifatanyije n’abakozi b’umushinga dukora ikusanyamakuru rikorerwa mu ngo z’abagenerwabikorwa harebwa Ubuzima babayemo, Ibibazo bafite, ibyifuzo n’imbogamizi n’ibyo bifuza byamufasha mu iterambere.
+2. Itorero rikusanya amakuru mu nzego zitandukanye arizo (Ibigonderabuzima, ibigo by’amashuri, Inzego z’ibanze, inzego z’umutekano, amadini n’amatorero, abashinzwe abinjira n’abasohoka, abanyamategeko, Ibigo bishinzwe guteza imbere amakoperative, PSF, amagororero n’ibigo ngorora muco), harebwa ibibazo byagarageye byugarije agace dutuyemo.
+3. Itorero ritumira n’abagenerwabikorwa bahagarariye abandi n’ababyeyi bahagarariye abandi, tukicarana tugasesengura ibyo bibazo byugarije agace dutuyemo harimo n’abafatanyabikorwa hashakwa ibisubizo birambye.
+4. Mu isesengura ry’ibyo bibazo duhera kubibazo byagize amanota menshi, tugaheruka ibyagize amanota make, tugafatira hamwe ingamba z’ibisubizo birambye mu gukemura ibyo bibazo, hakagaragazwa uruhare rwa buri rwego mu kubikemura.
+5. Itorero rishyira mu bikorwa gahunda yateguriwe hamwe n’izo nzego no gukurikirana uburyo tugera ku ntego twihaye..`},
+            {img: '', text: ` Twibanda cyane mu kubanza kumenya uwo tugiye gukemurira ibibazo (Known), tugerageza kwisanisha nawe, kugirango adukunde natwe tumukunde atwisanzureho (Loved), gutanga ihumure kugirango icyizere`},
+            {img: '', text: `II. ITERAMBERE MU GACE UMUSHINGA UKORERAMO
+kigaruke (Protected).
+ Kubafasha kwishakamo ibisubizo ku bibazo bihari, gukora amatsinda, Koperative bibafasha guhuriza hamwe imbaraga bakagira ibyo bakora bibateza imbere, no kubakorera ubuvugizi hakorwa CIV, HVC na IGAs.
+ Tubigisha kwihangira imirimo no guhanga udushya mu byo bakora mu matsinda babamo kugirango ibyo bakora bidata agaciro.
+ Gutanga raporo ku gihe no gukoresha compassion connect.
+ Gusenga.`},
+            {img: '', text: `Ubukene bwari butsikamiye iterambere ry’imiryango ifashwa n’umushinga
+ Ikibazo cy’ubukene buterwa no kubura imirimo
+ Umuryango wugarijwe n’uburwayi buterwa n’umwanda
+ Ingufu zitatanye (kutibumbira hamwe mu bikorwa bibyara inyungu)
+ Igwingira kubana mu gace duherereyemo.
+IV.1.2. Amakimbirane mu miryango
+➢ Kutabwizanya ukuri.
+➢ Gutereranwa kw’abana bavuka muri iyo miryango
+➢ Ubuharike mu miryango
+IV.1.3. Igitutu cy’urungano
+➢ Gushaka imburagihe
+➢ Inda zidateganyijwe
+➢ Kwishora mu biyobyabwenge n’uburaya
+IV.1.4. Ubumenyi n’ubushobozi buke mu by’amatsinda, n’amakoperative.
+➢ Kutamenya inyungu ziva mu kwishyira hamwe
+➢ Gutatanya imbaraga mubyo bakora.`},
+            {img: '', text: `GUHINDUKA HAGAMIJWE KWIVANA MU BUKENE HATERWA INTAMBWE cg URUGENDO UMUNTU KU GITI CYE cg UMURYANGO UKORA MUGUHINDURA IMIBEREHO.
+Kuva mu bukene bukabije no kugera ku rwego rw’ubukire burambye, ibi bishobora gukorwa binyuze:----
+Gushora imari
+Kongera ubumenyi
+Kubaka ubushobozi bw’imiryango
+Gushaka uburyo bwo kubona akazi gahoraho.`},
+            
+            {img: '', text: 'Description or details about Development Activities for Parents.'},
+            {img: '', text: 'Description or details about Good Relationships & Infrastructure.'},
+            {img: '', text: 'Description or details about How We Help Families Create Development Jobs Based on Issues Found in Strategic Plan.'},
+            {img: '', text: 'Description or details about How We Solve Existing Problems.'},
+            {img: '', text: 'Description or details about Forming Groups.'},
+            {img: '', text: 'Description or details about Status of Groups as of 1/2025.'},
+            {img: '', text: 'Description or details about Benefits of Groups.'},
+            {img: '', text: 'Description or details about HVC.'},
+            {img: '', text: 'Description or details about Ikirezi.'},
+            {img: '', text: 'Description or details about Free Indeed Campaign (FIC).'},
+            {img: '', text: 'Description or details about Youth Participation in Anti-Drug Campaigns (2022-2024).'},
+            {img: '', text: 'Description or details about Challenges Faced in Solving Problems.'},
+            {img: '', text: 'Description or details about Achievements We Celebrate.'},
+            {img: '', text: 'Description or details about General Strategies.'},
+            {img: '', text: 'Description or details about Some Images of Activities Done.'},
+            {img: '', text: 'Description or details about Some Opportunities to Escape Poverty Quickly (Group Activities).'},
+            {img: '', text: 'Description or details about Working Together Helps Families Develop.'},
+            {img: '', text: 'Description or details about Youth Activities Supported by the Project.'},
+            {img: '', text: 'Description or details about Small Industries in Rural Families.'},
+            {img: '', text: 'Description or details about Families Discovering and Developing Talents for Income.'},
+            {img: '', text: 'Description or details about Some Benefits of Working Together for Fast Change.'},
+            {img: '', text: 'Description or details about Some Handicraft Activities Youth Do for the Project.'},
+            {img: '', text: 'Description or details about This Family Managed to Develop.'},
+            {img: '', text: 'Description or details about Activities Helping Families Get Shelter.'},
+            {img: '', text: 'Description or details about Youth Can Sew Clean Clothes for Back Support.'},
+            {img: '', text: 'Description or details about Youth Participate in Community Work.'},
+            {img: '', text: 'Description or details about Harvests We Celebrate and Thank God For.'},
+            {img: '', text: 'Description or details about Development Activities.'},
+            {img: '', text: 'Description or details about We Have Good Times to Thank God in Church.'},
+            {img: '', text: 'Description or details about FIC (Free Indeed Campaign).'},
+            {img: '', text: 'Description or details about Thanksgiving.'}
+        ];
+
+        // Show detail view for a button (all buttons)
+        document.querySelectorAll('.detail-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // The button data-detail starts at 34, so subtract 34 to get the correct index
+                const idx = parseInt(this.getAttribute('data-detail')) - 34;
+                const detailViews = document.getElementById('detailViews');
+                const buttonGrid = document.getElementById('buttonGrid');
+                let template = document.getElementById('detailViewTemplate');
+                if (!template) return;
+                let detail = template.cloneNode(true);
+                detail.style.display = 'flex';
+                detail.id = '';
+                // Defensive: check if detailData[idx] exists
+                if (detailData[idx]) {
+                    if (detail.querySelector('#detailImg')) detail.querySelector('#detailImg').src = detailData[idx].img;
+                    if (detail.querySelector('#detailText')) detail.querySelector('#detailText').innerHTML = detailData[idx].text;
+                }
+                detailViews.innerHTML = '';
+                detailViews.appendChild(detail);
+                buttonGrid.classList.add('hidden');
+                detailViews.classList.remove('hidden');
+                if (detail.querySelector('#backToGrid')) {
+                    detail.querySelector('#backToGrid').onclick = function() {
+                        detailViews.classList.add('hidden');
+                        buttonGrid.classList.remove('hidden');
+                    };
+                }
+            });
+        });
+
+        // Render buttons in the button grid for each detailData item
+        function renderButtonGrid() {
+            const buttonGrid = document.getElementById('buttonGrid');
+            if (!buttonGrid) return;
+            buttonGrid.innerHTML = '';
+            detailData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'detail-btn bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow hover:bg-blue-700 transition mb-2';
+                btn.setAttribute('data-detail', (idx + 34)); // matches the detail view logic
+                btn.innerText = item.text.substring(0, 40).replace(/\n/g, ' ') + '...'; // preview text
+                buttonGrid.appendChild(btn);
+            });
+        }
+
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const icon = button.querySelector('svg');
+                answer.classList.toggle('hidden');
+                if (answer.classList.contains('hidden')) {
+                    icon.classList.remove('rotate-180');
+                } else {
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Show/hide button grid on Contact click
+        document.addEventListener('DOMContentLoaded', function() {
+            var contactBtn = document.getElementById('contactBtn');
+            var buttonGrid = document.getElementById('buttonGrid');
+            if (contactBtn && buttonGrid) {
+                contactBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    buttonGrid.classList.toggle('hidden');
+                });
+            }
+        });
+
+        // Mobile menu toggle functionality (placeholder)
+        var mobileMenuBtn = document.querySelector('header button');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                alert("Mobile menu would expand here in a full implementation");
+            });
+        }
+    </script>
+</body>
+</html>
